@@ -65,8 +65,7 @@ bool cargarLogs(const std::string& ruta,
         return false;
     }
 
-    registros.clear();
-
+    std::vector<Log> nuevosRegistros;
     std::string linea;
     int numeroLinea = 0;
     int descartadas = 0;
@@ -76,7 +75,7 @@ bool cargarLogs(const std::string& ruta,
 
         Log registro;
         if (lineaALog(linea, registro)) {
-            registros.push_back(registro);
+            nuevosRegistros.push_back(registro);
         } else {
             ++descartadas;
             std::cerr << "Aviso: linea " << numeroLinea
@@ -95,6 +94,9 @@ bool cargarLogs(const std::string& ruta,
                   << " linea(s) invalida(s).\n";
     }
 
+    registros.insert(registros.end(),
+                     nuevosRegistros.begin(),
+                     nuevosRegistros.end());
     return true;
 }
 

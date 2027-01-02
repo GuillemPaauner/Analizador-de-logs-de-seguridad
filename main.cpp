@@ -60,10 +60,14 @@ int main() {
                     break;
                 }
 
+                const std::size_t registrosAnteriores = registros.size();
                 if (cargarLogs(ruta, registros)) {
+                    const std::size_t registrosNuevos =
+                        registros.size() - registrosAnteriores;
                     std::cout << "Carga completada: "
-                              << registros.size()
-                              << " registro(s) valido(s).\n";
+                              << registrosNuevos
+                              << " registro(s) nuevo(s) valido(s). Total: "
+                              << registros.size() << ".\n";
                 }
                 break;
             }
