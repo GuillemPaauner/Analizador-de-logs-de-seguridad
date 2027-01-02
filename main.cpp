@@ -11,6 +11,7 @@ void mostrarMenu() {
     std::cout << "\n=== SecurityLog Analyzer ===\n"
               << "1. Cargar registros\n"
               << "2. Mostrar registros\n"
+              << "3. Buscar registros por IP\n"
               << "0. Salir\n"
               << "Seleccione una opcion: ";
 }
@@ -25,6 +26,35 @@ void mostrarRegistros(const std::vector<Log>& registros) {
     for (std::size_t i = 0; i < registros.size(); ++i) {
         std::cout << i + 1 << ") ";
         mostrarLog(registros.at(i));
+    }
+}
+
+void buscarRegistrosPorIp(const std::vector<Log>& registros,
+                          const std::string& ip) {
+    if (registros.empty()) {
+        std::cout << "No hay registros cargados.\n";
+        return;
+    }
+
+    std::size_t coincidencias = 0;
+    for (std::vector<Log>::const_iterator iterador = registros.begin();
+         iterador != registros.end();
+         ++iterador) {
+        if (iterador->ip == ip) {
+            if (coincidencias == 0) {
+                std::cout << "\nRegistros encontrados para " << ip << ":\n";
+            }
+            ++coincidencias;
+            std::cout << coincidencias << ") ";
+            mostrarLog(*iterador);
+        }
+    }
+
+    if (coincidencias == 0) {
+        std::cout << "No se encontraron registros para la IP "
+                  << ip << ".\n";
+    } else {
+        std::cout << "Coincidencias: " << coincidencias << ".\n";
     }
 }
 
@@ -69,6 +99,22 @@ int main() {
                               << " registro(s) nuevo(s) valido(s). Total: "
                               << registros.size() << ".\n";
                 }
+                break;
+            }
+
+            case 3: {
+                std::cin.ignore(1000, '\n');
+
+                std::cout << "IP que desea buscar: ";
+                std::string ip;
+                std::getline(std::cin, ip);
+
+                if (ip.empty()) {
+                    std::cout << "Error: la IP no puede estar vacia.\n";
+                    break;
+                }
+
+                buscarRegistrosPorIp(registros, ip);
                 break;
             }
 
